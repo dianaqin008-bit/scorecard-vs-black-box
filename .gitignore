@@ -1,0 +1,9 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.DS_Store
+.ipynb_checkpoints/
+
+# Downloaded data is cached here and is not committed. The notebook downloads it again.
+data/raw/
