@@ -10,18 +10,10 @@ A bank must be able to tell a declined applicant why they were declined. That is
 
 ## Findings
 
-<!-- TODO(you): this section is the point of the project. Write two or three
-sentences in your own words, each with a number from the results below. Things
-to look at:
-  - the AUC gap between the two models, next to its bootstrap range
-  - the profit gap between the two models, next to the gap between either
-    model and "approve everyone"
-  - which loss assumption makes the black box worth the most, and why
-  - which coefficients in the scorecard surprised you (look at income)
-Then say what you would recommend to a lender, and what you would want to
-check before trusting that recommendation. -->
-
-_To be written._
+- Gradient boosting ranks borrowers only slightly better than the scorecard. The test AUC is 0.8604 against 0.8523, a gap of 0.0082 with a bootstrap 95% range of 0.0049 to 0.0117. The gap is real, and it is small.
+- Using a model at all matters far more than which model. Under the assumed economics (a good loan earns $1,000, a bad loan loses $5,000), the scorecard earns $713.67 per applicant and boosting $719.07, against $599.00 for approving everyone. The step from no model to the scorecard is worth about $115 per applicant; the step from the scorecard to boosting is worth $5.40.
+- The black box is worth more when a default costs more. If a bad loan loses $10,000, boosting earns $13.44 more per applicant than the scorecard. If it loses $2,500, the difference is $1.40.
+- For a lender that has to explain every decline, I would start with the scorecard. Before trusting that, I would want real loan amounts and loss figures, because every dollar figure here rests on assumptions.
 
 ## Results from the first run (2026-12-20)
 
@@ -145,7 +137,7 @@ pytest
 - [x] Scorecard and gradient boosting models
 - [x] ROC, calibration and profit charts
 - [x] Tests for binning and the profit curve
-- [ ] Write the Findings section
+- [x] Write the Findings section
 - [ ] Replace the assumed profit and loss with numbers you can defend
 - [ ] Points-based scorecard: weight of evidence, points to double the odds (recipe at the bottom of `scorecard/binning.py`)
 - [ ] Fairness and stability check across age bands (starting point in the last cell of the notebook)
