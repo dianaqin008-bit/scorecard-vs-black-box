@@ -562,8 +562,8 @@ print(f"That gap is {(profit_b - profit_a) / profit_a:.2%} of the scorecard's pr
 #
 # ## 9. What if the loss assumption is wrong?
 #
-# The $5,000 loss is the shakiest number in this notebook. Below, the same
-# exercise with the loss halved and doubled, keeping the $1,000 profit.
+# The 5,000-dollar loss is the shakiest number in this notebook. Below, the same
+# exercise with the loss halved and doubled, keeping the 1,000-dollar profit.
 
 # %%
 LOSS_SCENARIOS = [2_500, 5_000, 10_000]
